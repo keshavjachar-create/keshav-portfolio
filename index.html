@@ -4,216 +4,716 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Keshav Murthy J — aspiring AWS and DevOps Engineer. Explore cloud infrastructure, CI/CD, Docker, Kubernetes, Terraform and automation projects.">
+<title>Keshav Murthy J | AWS & DevOps Engineer</title>
 
-<title>Keshav | AWS & DevOps Engineer</title>
-
-<meta name="description" content="Keshav's professional portfolio showcasing hands-on AWS, DevOps, Jenkins, Docker, Kubernetes, Terraform and Azure DevOps projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --bg: #080d18;
+  --panel: #101a2b;
+  --panel2: #142238;
+  --line: rgba(148,163,184,.16);
+  --text: #edf5ff;
+  --muted: #9aabc2;
+  --cyan: #57d5f5;
+  --blue: #6997ff;
+  --green: #62e6ad;
+  --max: 1160px;
+}
+
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+}
+
+html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #0b1220;
-  color: #f8fafc;
+  font-family: Manrope, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
   line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 15% 5%,rgba(41,119,205,.17),transparent 35%),
+    radial-gradient(ellipse at 90% 30%,rgba(34,211,238,.08),transparent 32%);
+}
+
+a {
+  color: inherit;
+}
+
+.wrap {
+  width: min(var(--max),calc(100% - 44px));
+  margin: auto;
 }
 
 header {
-  background: #111c30;
-  padding: 20px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 50;
+  background: rgba(8,13,24,.84);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
 }
 
-header h2 {
-  color: #38bdf8;
-  font-size: 21px;
+.navbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: .04em;
+  font-size: 17px;
+}
+
+.brand span {
+  color: var(--cyan);
 }
 
 nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
+  align-items: center;
+  gap: 27px;
 }
 
 nav a {
-  color: #e2e8f0;
   text-decoration: none;
-  font-size: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
 }
 
-nav a:hover {
-  color: #38bdf8;
+nav a:hover,
+nav a.active {
+  color: var(--cyan);
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 19px;
 }
 
 .hero {
-  min-height: 450px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  padding: 100px 0 88px;
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
   align-items: center;
-  text-align: center;
-  padding: 90px 20px;
-  background: linear-gradient(135deg, #0b1220, #142b49);
+  gap: 55px;
 }
 
-.hero h1 {
-  font-size: clamp(32px, 6vw, 52px);
-  margin-bottom: 10px;
+.eyebrow,
+.mono {
+  font-family: "DM Mono", monospace;
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
 }
 
-.hero h1 span {
-  color: #38bdf8;
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid rgba(87,213,245,.22);
+  border-radius: 999px;
+  background: rgba(87,213,245,.06);
+}
+
+.pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 5px rgba(98,230,173,.1);
+}
+
+h1 {
+  font-size: clamp(42px,6.4vw,76px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  margin: 24px 0 14px;
+}
+
+h1 span {
+  background: linear-gradient(100deg,var(--cyan),#8baaff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero h2 {
-  color: #cbd5e1;
-  font-size: 23px;
-  margin-bottom: 15px;
+  font-size: clamp(19px,2.5vw,26px);
+  font-weight: 600;
+  color: #c8d6e9;
+  margin-bottom: 18px;
 }
 
-.hero p {
-  color: #94a3b8;
-  margin-bottom: 25px;
+.hero-copy {
+  max-width: 630px;
+  color: var(--muted);
+  font-size: 16px;
 }
 
-.button {
-  display: inline-block;
-  background: #0284c7;
-  color: white;
-  padding: 12px 24px;
-  border-radius: 8px;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   text-decoration: none;
-  margin: 7px;
-  font-weight: bold;
-  transition: 0.3s;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  transition: transform .25s,background .25s,border-color .25s;
 }
 
-.button:hover {
-  background: #0369a1;
+.btn:hover {
   transform: translateY(-3px);
 }
 
-.button-outline {
-  background: transparent;
-  border: 1px solid #38bdf8;
-  color: #38bdf8;
+.btn-primary {
+  background: linear-gradient(110deg,#168fbd,#426ee8);
+  color: white;
+  box-shadow: 0 12px 30px rgba(34,139,211,.18);
+}
+
+.btn-ghost {
+  border-color: var(--line);
+  background: rgba(255,255,255,.025);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  border-color: var(--cyan);
+}
+
+.hero-note {
+  margin-top: 24px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.terminal {
+  background: linear-gradient(145deg,rgba(20,34,56,.95),rgba(12,21,36,.96));
+  border: 1px solid rgba(122,167,219,.22);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0,0,0,.28);
+  transform: perspective(1000px) rotateY(-4deg);
+}
+
+.terminal-top {
+  height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 17px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 11px "DM Mono",monospace;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #52647d;
+}
+
+.terminal-title {
+  margin-left: auto;
+}
+
+.terminal-body {
+  padding: 25px 24px 30px;
+  font: 12px/2 "DM Mono",monospace;
+  color: #b8c8dc;
+}
+
+.terminal-body .prompt {
+  color: var(--green);
+}
+
+.terminal-body .cmd {
+  color: var(--cyan);
+}
+
+.terminal-body .out {
+  color: #8296b2;
+  padding-left: 18px;
+}
+
+.terminal-body .good {
+  color: var(--green);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.metric {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255,255,255,.025);
+}
+
+.metric strong {
+  display: block;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.metric span {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
 }
 
 section {
-  padding: 65px 10%;
-  scroll-margin-top: 85px;
+  padding: 82px 0;
 }
 
-section h2 {
-  font-size: 30px;
-  margin-bottom: 25px;
-  color: #38bdf8;
+.section-head {
   text-align: center;
+  margin: 0 auto 38px;
+  max-width: 650px;
 }
 
-.card {
-  background: #17243a;
-  padding: 25px;
-  margin: 18px 0;
-  border-radius: 12px;
-  border: 1px solid #263b56;
-  transition: 0.3s;
+.kicker {
+  font: 11px "DM Mono",monospace;
+  color: var(--cyan);
+  letter-spacing: .16em;
+  text-transform: uppercase;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  border-color: #38bdf8;
+.section-head h2 {
+  font-size: clamp(28px,4vw,40px);
+  letter-spacing: -.04em;
+  margin: 9px 0 8px;
 }
 
-.card h3 {
-  color: #38bdf8;
-  margin-bottom: 12px;
+.section-head p {
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.card p {
-  color: #cbd5e1;
-  margin-bottom: 10px;
-}
-
-.skills-grid,
-.projects-grid {
+.about-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 18px;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 20px;
+}
+
+.panel {
+  background: linear-gradient(145deg,rgba(20,34,56,.88),rgba(14,24,40,.9));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 27px;
+}
+
+.panel p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.panel p:first-child {
+  margin-top: 0;
+}
+
+.focus-list {
+  display: grid;
+  gap: 13px;
+  margin-top: 12px;
+}
+
+.focus-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: #d9e6f5;
+  font-size: 13px;
+}
+
+.focus-icon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: rgba(87,213,245,.1);
+  color: var(--cyan);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 13px;
 }
 
 .skill {
-  background: #17243a;
-  padding: 17px;
-  text-align: center;
-  border-radius: 9px;
-  border: 1px solid #263b56;
-  color: #e2e8f0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(16,26,43,.78);
+  transition: .25s;
+}
+
+.skill:hover {
+  transform: translateY(-4px);
+  border-color: rgba(87,213,245,.5);
+  background: var(--panel2);
+}
+
+.skill small {
+  display: block;
+  color: var(--cyan);
+  font: 10px "DM Mono",monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: 7px;
+}
+
+.skill strong {
+  font-size: 13px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 17px;
+}
+
+.project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 24px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg,rgba(20,34,56,.92),rgba(13,23,39,.92));
+  transition: .25s;
+  overflow: hidden;
+}
+
+.project:after {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  right: -85px;
+  top: -85px;
+  background: rgba(87,213,245,.055);
+  transition: .3s;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  border-color: rgba(87,213,245,.45);
+}
+
+.project:hover:after {
+  transform: scale(1.5);
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.project-no {
+  font: 11px "DM Mono",monospace;
+  color: var(--cyan);
+}
+
+.project-type {
+  font: 10px "DM Mono",monospace;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  border-radius: 30px;
+}
+
+.project h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.project p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 13px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.tags span {
+  font: 10px "DM Mono",monospace;
+  color: #b8cbe0;
+  background: rgba(125,158,198,.1);
+  border: 1px solid rgba(125,158,198,.12);
+  padding: 5px 8px;
+  border-radius: 6px;
 }
 
 .project-link {
-  color: #38bdf8;
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--cyan);
+  font-size: 12px;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 800;
 }
 
 .project-link:hover {
   text-decoration: underline;
 }
 
-.contact-links a {
-  color: #38bdf8;
-  text-decoration: none;
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
 }
 
-.contact-links a:hover {
-  text-decoration: underline;
+.cert {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: rgba(16,26,43,.78);
+  border-radius: 12px;
 }
 
-.availability {
-  color: #4ade80;
-  font-weight: bold;
-  margin-top: 15px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #111c30;
-  color: #94a3b8;
+.cert strong {
   font-size: 14px;
 }
 
-@media (max-width: 650px) {
-  header {
-    justify-content: center;
-    text-align: center;
+.cert p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.contact-box {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+}
+
+.contact-box > p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 570px;
+  margin: 0 auto;
+}
+
+.contact-items {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.contact-items a {
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.025);
+  padding: 11px 15px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.contact-items a:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .65s ease,transform .65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-top: 75px;
+  }
+
+  .terminal {
+    max-width: 620px;
+    width: 100%;
+    transform: none;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+
+@media(max-width:620px) {
+  .wrap {
+    width: min(var(--max),calc(100% - 30px));
+  }
+
+  .navbar {
+    min-height: 66px;
+  }
+
+  .menu-btn {
+    display: block;
   }
 
   nav {
-    justify-content: center;
-    gap: 12px;
+    display: none;
+    position: absolute;
+    top: 66px;
+    left: 0;
+    right: 0;
+    padding: 18px 22px 22px;
+    background: #0c1525;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
   }
 
-  section {
-    padding: 45px 6%;
+  nav.open {
+    display: flex;
   }
 
   .hero {
-    padding: 70px 15px;
+    padding: 66px 0 55px;
+    min-height: auto;
+  }
+
+  section {
+    padding: 62px 0;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .projects-grid,
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics {
+    gap: 8px;
+  }
+
+  .metric {
+    padding: 11px;
+  }
+
+  .metric strong {
+    font-size: 17px;
+  }
+
+  .metric span {
+    font-size: 9px;
+  }
+
+  .terminal-body {
+    padding: 20px 15px;
+    font-size: 10px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
 </style>
@@ -222,286 +722,503 @@ footer {
 <body>
 
 <header>
-  <h2>KESHAV | DEVOPS</h2>
+  <div class="wrap navbar">
+    <a class="brand" href="#home">KESHAV<span>.</span>DEVOPS</a>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Toggle navigation"
+      aria-expanded="false">☰</button>
+
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
-<!-- HOME SECTION -->
-<div class="hero" id="home">
+<main>
 
-  <h1>Hello, I'm <span>Keshav</span></h1>
+<div class="wrap hero" id="home">
 
-  <h2>Aspiring AWS & DevOps Engineer</h2>
+  <div class="reveal">
 
-  <p>
-    DevOps Trainee | AWS Cloud | CI/CD Automation |
-    Docker | Kubernetes
-  </p>
+    <div class="eyebrow">
+      <span class="pulse"></span>
+      Available for entry-level opportunities
+    </div>
 
-  <p>
-    Building practical cloud infrastructure and
-    automated deployment solutions.
-  </p>
+    <h1>Hi, I'm <span>Keshav<br>Murthy J.</span></h1>
 
-  <div>
-    <a href="#projects" class="button">
-      Explore My Projects
-    </a>
+    <h2>Aspiring AWS Cloud &amp; DevOps Engineer</h2>
 
-    <a href="#contact" class="button button-outline">
-      Contact Me
-    </a>
+    <p class="hero-copy">
+      I build and automate cloud infrastructure, CI/CD workflows
+      and containerized deployments. I enjoy turning practical
+      engineering challenges into reliable, repeatable solutions.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="#projects">Explore projects ↗</a>
+
+      <a class="btn btn-ghost"
+         href="assets/resume.pdf" download>
+        Download résumé ↓
+      </a>
+
+      <a class="btn btn-ghost"
+         href="https://github.com/keshavjachar-create"
+         target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+    </div>
+
+    <div class="hero-note">
+      ● Open to work · Immediate joiner · India
+    </div>
+
   </div>
 
-  <p class="availability">
-    Open to Entry-Level Opportunities & Internships
-  </p>
+  <div class="reveal">
 
+    <div class="terminal">
+
+      <div class="terminal-top">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="terminal-title">keshav@cloud:~</span>
+      </div>
+
+      <div class="terminal-body">
+
+        <div><span class="prompt">$</span>
+          <span class="cmd">whoami</span></div>
+        <div class="out">AWS &amp; DevOps Engineer (Fresher)</div>
+
+        <div><span class="prompt">$</span>
+          <span class="cmd">cat focus.txt</span></div>
+        <div class="out">Cloud infrastructure · CI/CD</div>
+        <div class="out">Containers · Automation · Kubernetes</div>
+
+        <div><span class="prompt">$</span>
+          <span class="cmd">ls hands-on-skills/</span></div>
+        <div class="out">aws/ docker/ jenkins/ terraform/</div>
+        <div class="out">ansible/ kubernetes/ azure-devops/</div>
+
+        <div><span class="prompt">$</span>
+          <span class="cmd">status --check</span></div>
+        <div class="out good">● Learning · Building · Improving</div>
+
+        <div><span class="prompt">$</span>
+          <span class="cmd">_</span></div>
+
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <strong>7+</strong>
+        <span>Practical projects</span>
+      </div>
+      <div class="metric">
+        <strong>CI/CD</strong>
+        <span>Automation focus</span>
+      </div>
+      <div class="metric">
+        <strong>AWS</strong>
+        <span>Cloud platform</span>
+      </div>
+    </div>
+
+  </div>
 </div>
 
-<!-- ABOUT SECTION -->
 <section id="about">
+  <div class="wrap">
 
-  <h2>About Me</h2>
+    <div class="section-head reveal">
+      <div class="kicker">A little about me</div>
+      <h2>Building skills through hands-on work</h2>
+      <p>Practical learning, automation and continuous improvement.</p>
+    </div>
 
-  <div class="card">
+    <div class="about-grid">
 
-    <p>
-      I am a DevOps Trainee at DevOps Academy Pvt. Ltd.
-      and an aspiring AWS & DevOps Engineer.
-    </p>
+      <div class="panel reveal">
+        <p>
+          I am an aspiring AWS Cloud and DevOps Engineer focused
+          on building a strong foundation in cloud infrastructure,
+          Linux administration and deployment automation.
+        </p>
 
-    <p>
-      I have hands-on project experience working with
-      AWS cloud infrastructure, Linux administration,
-      Jenkins CI/CD, Docker, Kubernetes, Terraform,
-      Ansible and Azure DevOps.
-    </p>
+        <p>
+          Through hands-on projects, I have worked with AWS services,
+          Jenkins pipelines, Docker images, Kubernetes deployments,
+          Terraform infrastructure and Ansible automation across
+          Linux and Windows environments.
+        </p>
 
-    <p>
-      I enjoy learning cloud technologies, automating
-      deployment processes and building practical
-      DevOps solutions.
-    </p>
+        <p>
+          I am looking for an entry-level Cloud Engineer or DevOps
+          Engineer opportunity where I can contribute, learn from
+          experienced teams and grow through real-world challenges.
+        </p>
+      </div>
 
-    <p>
-      I am actively looking for entry-level AWS Cloud
-      Engineer, DevOps Engineer, Cloud Engineer Trainee
-      and DevOps Internship opportunities.
-    </p>
+      <div class="panel reveal">
 
+        <div class="mono">What I bring</div>
+
+        <div class="focus-list">
+
+          <div class="focus-item">
+            <span class="focus-icon">⌘</span>
+            <span>CI/CD pipeline building and deployment workflows</span>
+          </div>
+
+          <div class="focus-item">
+            <span class="focus-icon">☁</span>
+            <span>AWS infrastructure and cloud fundamentals</span>
+          </div>
+
+          <div class="focus-item">
+            <span class="focus-icon">▣</span>
+            <span>Containerization and Kubernetes practice</span>
+          </div>
+
+          <div class="focus-item">
+            <span class="focus-icon">⚙</span>
+            <span>Configuration management and task automation</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
   </div>
-
 </section>
 
-<!-- SKILLS SECTION -->
 <section id="skills">
+  <div class="wrap">
 
-  <h2>Technical Skills</h2>
+    <div class="section-head reveal">
+      <div class="kicker">Technical toolkit</div>
+      <h2>Skills &amp; technologies</h2>
+      <p>Tools and platforms I have studied and practiced through projects.</p>
+    </div>
 
-  <div class="skills-grid">
+    <div class="skills-grid">
 
-    <div class="skill">AWS Cloud</div>
-    <div class="skill">Linux & Ubuntu</div>
-    <div class="skill">Git & GitHub</div>
-    <div class="skill">Jenkins</div>
-    <div class="skill">Maven</div>
-    <div class="skill">Docker</div>
-    <div class="skill">Kubernetes</div>
-    <div class="skill">Terraform</div>
-    <div class="skill">Ansible</div>
-    <div class="skill">Azure DevOps</div>
-    <div class="skill">Python</div>
-    <div class="skill">SQL & MariaDB</div>
-    <div class="skill">CI/CD Pipelines</div>
-    <div class="skill">Tomcat</div>
-    <div class="skill">GCP / GKE</div>
+      <div class="skill reveal"><small>Cloud</small><strong>AWS · EC2 · VPC · IAM</strong></div>
+      <div class="skill reveal"><small>Cloud</small><strong>GCP · GKE · Azure DevOps</strong></div>
+      <div class="skill reveal"><small>CI/CD</small><strong>Jenkins · Maven · Pipelines</strong></div>
+      <div class="skill reveal"><small>Containers</small><strong>Docker · Docker Hub</strong></div>
+      <div class="skill reveal"><small>Orchestration</small><strong>Kubernetes · kubectl</strong></div>
+      <div class="skill reveal"><small>Infrastructure as Code</small><strong>Terraform</strong></div>
+      <div class="skill reveal"><small>Automation</small><strong>Ansible · WinRM</strong></div>
+      <div class="skill reveal"><small>Operating Systems</small><strong>Linux · Ubuntu · Windows</strong></div>
+      <div class="skill reveal"><small>Version Control</small><strong>Git · GitHub</strong></div>
+      <div class="skill reveal"><small>Web &amp; Runtime</small><strong>Nginx · Tomcat</strong></div>
+      <div class="skill reveal"><small>Database</small><strong>SQL · MariaDB</strong></div>
+      <div class="skill reveal"><small>Programming</small><strong>Python · Java fundamentals</strong></div>
 
+    </div>
   </div>
-
 </section>
 
-<!-- PROJECTS SECTION -->
 <section id="projects">
+  <div class="wrap">
 
-  <h2>Hands-on Projects</h2>
-
-  <div class="projects-grid">
-
-    <div class="card">
-      <h3>1. Jenkins Docker CI/CD</h3>
-
-      <p>
-        Built a Jenkins CI/CD pipeline integrated
-        with GitHub to build Docker images and deploy
-        a Java web application using Tomcat.
-      </p>
-
-      <p><strong>Technologies:</strong>
-        Jenkins, GitHub, Docker, Tomcat, Java
-      </p>
-
-      <a class="project-link"
-         href="https://github.com/keshavjachar-create"
-         target="_blank"
-         rel="noopener noreferrer">
-        View GitHub Profile →
-      </a>
+    <div class="section-head reveal">
+      <div class="kicker">Selected work</div>
+      <h2>Hands-on projects</h2>
+      <p>Cloud and DevOps projects that helped me practice real deployment and automation workflows.</p>
     </div>
 
-    <div class="card">
-      <h3>2. Azure DevOps Java CI Pipeline</h3>
+    <div class="projects-grid">
 
-      <p>
-        Created a Java CI pipeline using Maven.
-        Configured Java 25, executed JUnit tests
-        and published build artifacts.
-      </p>
+      <article class="project reveal">
+        <div class="project-top">
+          <span class="project-no">PROJECT / 01</span>
+          <span class="project-type">CI/CD</span>
+        </div>
+        <h3>Jenkins CI/CD for Java Web App</h3>
+        <p>
+          Integrated a GitHub repository with Jenkins, built a Java
+          application using Maven and deployed the generated WAR
+          package to Tomcat.
+        </p>
+        <div class="tags">
+          <span>Jenkins</span><span>GitHub</span><span>Maven</span>
+          <span>Tomcat</span><span>AWS</span>
+        </div>
+        <a class="project-link"
+           href="https://github.com/keshavjachar-create/devops-ci-cd-project"
+           target="_blank" rel="noopener noreferrer">
+          View project repository ↗
+        </a>
+      </article>
 
-      <p><strong>Technologies:</strong>
-        Azure DevOps, Java, Maven, YAML, JUnit
-      </p>
+      <article class="project reveal">
+        <div class="project-top">
+          <span class="project-no">PROJECT / 02</span>
+          <span class="project-type">AZURE + DOCKER</span>
+        </div>
+        <h3>Azure DevOps Docker CI/CD</h3>
+        <p>
+          Created a pipeline to build a Docker image, publish it to
+          Docker Hub and deploy the containerized application through Render.
+        </p>
+        <div class="tags">
+          <span>Azure DevOps</span><span>Docker</span>
+          <span>Docker Hub</span><span>Render</span>
+        </div>
+        <a class="project-link"
+           href="https://azure-docker-cicd-latest.onrender.com"
+           target="_blank" rel="noopener noreferrer">
+          View live application ↗
+        </a>
+      </article>
 
-      <a class="project-link"
-         href="https://dev.azure.com/keshavjachar"
-         target="_blank"
-         rel="noopener noreferrer">
-        Azure DevOps →
-      </a>
+      <article class="project reveal">
+        <div class="project-top">
+          <span class="project-no">PROJECT / 03</span>
+          <span class="project-type">KUBERNETES</span>
+        </div>
+        <h3>Kubernetes Deployment on GKE</h3>
+        <p>
+          Deployed Nginx on Google Kubernetes Engine, scaled a
+          deployment to four replicas, exposed it with a LoadBalancer
+          service and practiced rolling updates and rollbacks.
+        </p>
+        <div class="tags">
+          <span>GCP</span><span>GKE</span>
+          <span>Kubernetes</span><span>Nginx</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top">
+          <span class="project-no">PROJECT / 04</span>
+          <span class="project-type">AUTOMATION</span>
+        </div>
+        <h3>Linux-to-Windows File Automation</h3>
+        <p>
+          Configured Ansible communication from a Linux control node
+          to a Windows worker using WinRM, then automated file
+          transfers with a systemd service.
+        </p>
+        <div class="tags">
+          <span>Ansible</span><span>Linux</span><span>Windows</span>
+          <span>WinRM</span><span>systemd</span>
+        </div>
+        <a class="project-link"
+           href="https://github.com/keshavjachar-create/ansible-java-webapp"
+           target="_blank" rel="noopener noreferrer">
+          View related repository ↗
+        </a>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top">
+          <span class="project-no">PROJECT / 05</span>
+          <span class="project-type">AWS CLOUD</span>
+        </div>
+        <h3>AWS Cloud Infrastructure</h3>
+        <p>
+          Practiced provisioning core network resources including a
+          VPC, subnets, Internet Gateway, route tables, security groups
+          and EC2 instances.
+        </p>
+        <div class="tags">
+          <span>AWS</span><span>VPC</span><span>EC2</span>
+          <span>Networking</span><span>Terraform</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top">
+          <span class="project-no">PROJECT / 06</span>
+          <span class="project-type">DOCKER</span>
+        </div>
+        <h3>Containerized Java Application</h3>
+        <p>
+          Packaged a Java web application into a Docker image and
+          practiced publishing the image to Docker Hub for deployment.
+        </p>
+        <div class="tags">
+          <span>Docker</span><span>Java</span>
+          <span>Tomcat</span><span>Docker Hub</span>
+        </div>
+        <a class="project-link"
+           href="https://hub.docker.com/u/keshavjachar"
+           target="_blank" rel="noopener noreferrer">
+          Docker Hub profile ↗
+        </a>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top">
+          <span class="project-no">PROJECT / 07</span>
+          <span class="project-type">DATABASE</span>
+        </div>
+        <h3>Expense &amp; Food Tracker on AWS</h3>
+        <p>
+          Deployed a Java WAR application on Tomcat and connected
+          it to a MariaDB database, practicing application and
+          database troubleshooting.
+        </p>
+        <div class="tags">
+          <span>AWS</span><span>Java</span><span>Tomcat</span>
+          <span>MariaDB</span><span>SQL</span>
+        </div>
+      </article>
+
     </div>
-
-    <div class="card">
-      <h3>3. Docker CI/CD with Render</h3>
-
-      <p>
-        Built Docker images, pushed the image to
-        Docker Hub and deployed a containerized
-        application using Render.
-      </p>
-
-      <p><strong>Technologies:</strong>
-        Docker, Docker Hub, Azure DevOps, Render
-      </p>
-
-      <a class="project-link"
-         href="https://azure-docker-cicd-latest.onrender.com"
-         target="_blank"
-         rel="noopener noreferrer">
-        View Live Application →
-      </a>
-    </div>
-
-    <div class="card">
-      <h3>4. Kubernetes on GKE</h3>
-
-      <p>
-        Deployed Nginx applications on Google
-        Kubernetes Engine, scaled replicas,
-        configured LoadBalancer and practiced
-        rolling updates and rollbacks.
-      </p>
-
-      <p><strong>Technologies:</strong>
-        GCP, GKE, Kubernetes, Nginx, kubectl
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>5. AWS Cloud Infrastructure</h3>
-
-      <p>
-        Created AWS cloud infrastructure using
-        VPC, public and private subnets, Internet
-        Gateway, route tables, security groups
-        and EC2 instances.
-      </p>
-
-      <p><strong>Technologies:</strong>
-        AWS, VPC, EC2, Networking, Linux
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>6. Ansible Automation</h3>
-
-      <p>
-        Configured Linux and Windows communication
-        using Ansible and WinRM. Automated file
-        copying between Linux and Windows using
-        a systemd service.
-      </p>
-
-      <p><strong>Technologies:</strong>
-        Ansible, Linux, Windows Server, WinRM
-      </p>
-    </div>
-
   </div>
-
 </section>
 
-<!-- CONTACT SECTION -->
+<section id="certifications">
+  <div class="wrap">
+
+    <div class="section-head reveal">
+      <div class="kicker">Learning milestones</div>
+      <h2>Certifications &amp; learning</h2>
+      <p>Courses and certificates supporting my cloud and DevOps learning journey.</p>
+    </div>
+
+    <div class="cert-grid">
+
+      <div class="cert reveal">
+        <strong>IBM — Introduction to Cloud</strong>
+        <p>Cloud computing fundamentals · Cognitive Class (CC0101EN)</p>
+      </div>
+
+      <div class="cert reveal">
+        <strong>Simplilearn — Introduction to DevOps and DevSecOps</strong>
+        <p>Foundational concepts in DevOps and DevSecOps practices</p>
+      </div>
+
+      <div class="cert reveal">
+        <strong>OpenAI Codex Course</strong>
+        <p>Practical learning in AI-assisted software development</p>
+      </div>
+
+      <div class="cert reveal">
+        <strong>Continuous hands-on practice</strong>
+        <p>AWS, Azure DevOps, Docker, Kubernetes, Terraform and Ansible</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <section id="contact">
+  <div class="wrap">
 
-  <h2>Contact Me</h2>
+    <div class="panel contact-box reveal">
 
-  <div class="card contact-links">
+      <div class="kicker">Let's connect</div>
 
-    <p>
-      <strong>GitHub:</strong>
-      <a href="https://github.com/keshavjachar-create"
-         target="_blank"
-         rel="noopener noreferrer">
-        Visit My GitHub
+      <h2 style="font-size:clamp(28px,4vw,40px);margin:10px 0">
+        Ready for the next opportunity
+      </h2>
+
+      <p>
+        I am open to entry-level AWS Cloud and DevOps roles,
+        trainee positions and internships across India.
+        Feel free to connect with me.
+      </p>
+
+      <div class="contact-items">
+
+        <a href="mailto:keshavjachar@gmail.com">
+          ✉ keshavjachar@gmail.com
+        </a>
+
+        <a href="https://www.linkedin.com/in/keshav-murthy-j-556062370/"
+           target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+
+        <a href="https://github.com/keshavjachar-create"
+           target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+
+      </div>
+
+      <a class="btn btn-primary"
+         href="mailto:keshavjachar@gmail.com?subject=Opportunity%20for%20Keshav">
+        Send me an email ↗
       </a>
-    </p>
 
-    <p>
-      <strong>LinkedIn:</strong>
-      <a href="https://www.linkedin.com/in/keshav-murthy-j-556062370/"
-         target="_blank"
-         rel="noopener noreferrer">
-        Connect with Me on LinkedIn
-      </a>
-    </p>
-
-    <p>
-      <strong>Email:</strong>
-      Add your professional email address
-    </p>
-
-    <p>
-      <strong>Location:</strong>
-      Bengaluru, Karnataka, India
-    </p>
-
-    <p class="availability">
-      Open to Work | Immediate Joiner
-    </p>
-
+    </div>
   </div>
-
 </section>
+
+</main>
 
 <footer>
-
-  <p>
-    © 2026 Keshav | AWS & DevOps Engineer Portfolio
-  </p>
-
-  <p>
-    Designed and developed to showcase my
-    hands-on cloud and DevOps projects.
-  </p>
-
+  <div class="wrap footer-inner">
+    <span>© 2026 Keshav Murthy J</span>
+    <span>Designed &amp; built with focus on cloud, automation and continuous learning.</span>
+  </div>
 </footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
+
+menuBtn.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.textContent = open ? '✕' : '☰';
+});
+
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: .12 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+
+const sections = [...document.querySelectorAll('main section')];
+const navLinks = [...nav.querySelectorAll('a')];
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => {
+        a.classList.toggle(
+          'active',
+          a.getAttribute('href') === '#' + entry.target.id
+        );
+      });
+    }
+  });
+}, { rootMargin: '-35% 0px -55% 0px' });
+
+sections.forEach(section => sectionObserver.observe(section));
+</script>
 
 </body>
 </html>
